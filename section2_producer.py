@@ -10,26 +10,24 @@ import socket
 REGION = 'us-east-1'
 TOPIC_NAME = 'social_engagement'
 
-#TODO: Provide your Kafka broker private endpoint here
+# Kafka broker private endpoints
 KAFKA_BROKERS = [
     "b-1.mp6mskcluster.qlu57w.c7.kafka.us-east-1.amazonaws.com:9098",
     "b-2.mp6mskcluster.qlu57w.c7.kafka.us-east-1.amazonaws.com:9098"
 ]
 
 # =======================
-# TODO: Implement IAM Authentication
+# IAM Authentication
 # =======================
 class MSKTokenProvider(AbstractTokenProvider):
-    # code here
     def token(self):
         token, _ = MSKAuthTokenProvider.generate_auth_token(REGION)
         return token
 
 # =======================
-# TODO: Initialize Kafka Producer
+# Initialize Kafka Producer
 # =======================
 producer = KafkaProducer(
-    # code here
     bootstrap_servers=KAFKA_BROKERS,
     security_protocol="SASL_SSL",
     sasl_mechanism="OAUTHBEARER",
@@ -41,14 +39,13 @@ producer = KafkaProducer(
 app = Flask(__name__)
 
 # =======================
-# TODO: Flask Route to Produce Message
+# Flask Route to Produce Message
 # =======================
 @app.route("/produce", methods=["POST"])
 def produce():
     '''
     The JSON payload has the format {"topic": <TOPIC-NAME>, "message": <MESSAGE>}
     '''
-    #code here
     try:
         data = request.get_json()
 
@@ -78,11 +75,10 @@ def produce():
 
 
 # =======================
-# TODO: Health Route to check health
+# Health Route to check health
 # =======================
 @app.route("/health", methods=["GET"])
 def health_check():
-    # code here
     try:
         return jsonify({
             "status": "UP",

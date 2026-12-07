@@ -1,4 +1,5 @@
 import json
+import os
 import time
 import socket
 import requests
@@ -11,7 +12,7 @@ import requests
 # Constants
 REGION = 'us-east-1'
 TOPIC_NAME = "social_engagement"
-BUCKET_NAME = "elasticbeanstalk-us-east-1-635245520742"
+BUCKET_NAME = os.environ.get("ENGAGEMENT_BUCKET", "<your-s3-bucket>")
 CSV_KEY = "engagement_data.csv"
 
 def load_csv_from_s3(bucket, key):

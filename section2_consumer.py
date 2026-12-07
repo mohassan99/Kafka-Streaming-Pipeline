@@ -1,5 +1,6 @@
 from kafka import KafkaConsumer
 import json
+import os
 import happybase
 import time
 import socket
@@ -22,21 +23,21 @@ def start_flask():
 
 threading.Thread(target=start_flask, daemon=True).start()
 
-# TODO 1: IAM Authentication
+# IAM Authentication
 class MSKTokenProvider(AbstractTokenProvider):
     def token(self):
         token, _ = MSKAuthTokenProvider.generate_auth_token('us-east-1')
         return token
 
-# TODO 2: Kafka broker endpoints
+# Kafka broker endpoints
 KAFKA_BROKERS = [
     "b-1.mp6mskcluster.qlu57w.c7.kafka.us-east-1.amazonaws.com:9098",
     "b-2.mp6mskcluster.qlu57w.c7.kafka.us-east-1.amazonaws.com:9098"
 ]
 TOPIC = "social_engagement"
 
-# TODO 3: HBase config
-HBASE_HOST = "172.31.29.27"
+# HBase config
+HBASE_HOST = os.environ.get("HBASE_HOST", "<hbase-master-ip>")
 HBASE_PORT = 9090
 TABLE_NAME = "post_engagement"
 
@@ -52,7 +53,7 @@ def get_hbase_table():
         hbase_conn = happybase.Connection(HBASE_HOST, port=HBASE_PORT)
     return hbase_conn.table(TABLE_NAME)
 
-# TODO 4: Store in HBase
+# Store in HBase
 def store_in_hbase(message):
     try:
         post_id = message.get('post_id')
@@ -76,7 +77,7 @@ def store_in_hbase(message):
     except Exception as e:
         print(f"Error storing engagement in HBase: {e}")
 
-# TODO 5: Kafka Consumer
+# Kafka Consumer
 try:
     tp = MSKTokenProvider()
     consumer = KafkaConsumer(
