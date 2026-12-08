@@ -7,7 +7,6 @@ import csv
 from io import StringIO
 from datetime import datetime
 import boto3
-import requests
 
 # Constants
 REGION = 'us-east-1'
@@ -67,7 +66,7 @@ def lambda_handler(event, context):
 
             time.sleep(sleep_interval)
 
-        print(f"\nAll {message_count} messages sent successfully.")
+        print(f"\nAll {min(message_count, total_messages)} messages sent successfully.")
 
         return {
             "statusCode": 200,

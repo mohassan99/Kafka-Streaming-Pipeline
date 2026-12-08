@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 http = urllib3.PoolManager()
 CONSUMER_URL = "http://<consumer_ip:port>/consume"
-HEALTH_URL = "http://<consumer_ip:port/health"
+HEALTH_URL = "http://<consumer_ip:port>/health"
 
 
 STAGES = [
