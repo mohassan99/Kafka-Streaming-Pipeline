@@ -16,15 +16,11 @@ Monitoring (Prometheus + Grafana) tracks Kafka broker and consumer metrics to vi
 |---|---|
 | `section1_producer.py` | AWS Lambda function that simulates load against the Section 1 consumer at increasing rates, checking consumer health between stages. |
 | `section1_consumer.py` | Synchronous Flask consumer for the Section 1 baseline (`/consume`, `/health` endpoints). `/consume` burns CPU, grows an in-memory list, and sleeps 100 ms per request so a single instance saturates under load. |
-| `section2_producer_OG.py` | Original blank template for the Kafka producer, before implementation. |
-| `section2_producer.py` | Completed Kafka producer: Flask app that authenticates to AWS MSK via IAM and publishes engagement events to a Kafka topic (`/produce`, `/health` endpoints). |
-| `section2_consumer-OG.py` | Original blank template for the Kafka consumer, before implementation. |
-| `section2_consumer.py` | Completed Kafka consumer: reads from the Kafka topic and writes each event into HBase (Amazon EMR) for storage, with a `/health` endpoint for readiness checks. The HBase host is read from the `HBASE_HOST` environment variable. |
+| `section2_producer.py` | Kafka producer: Flask app that authenticates to AWS MSK via IAM and publishes engagement events to a Kafka topic (`/produce`, `/health` endpoints). |
+| `section2_consumer.py` | Kafka consumer: reads from the Kafka topic and writes each event into HBase (Amazon EMR) for storage, with a `/health` endpoint for readiness checks. The HBase host is read from the `HBASE_HOST` environment variable. |
 | `traffic_generator_lambda.py` | AWS Lambda function that loads sample engagement data from S3 (bucket set via the `ENGAGEMENT_BUCKET` environment variable) and sends it to the producer at two rates — stable vs. spiked — to simulate realistic and bursty traffic. |
 | `prometheus.yml` / `targets.json` | Prometheus monitoring configuration for scraping Kafka broker and consumer metrics. |
 | `engagement_data_sample.csv` | A 500-row sample of the original 6,000-row engagement dataset (post ID, user ID, likes, comments, timestamp) used to simulate realistic traffic. Trimmed here for repo size; full file used at runtime. |
-
-The `_OG` (original) files are kept alongside the completed versions to show the before/after — what was template versus what was implemented.
 
 ## Architecture (high level)
 
